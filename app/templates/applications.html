@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block title %}Мои заявки{% endblock %}
+
+{% block content %}
+
+<!--
+  ╔════════════════════════════════════════════════════════════╗
+  ║  ЧТО МЕНЯТЬ НА ЭТОЙ СТРАНИЦЕ                              ║
+  ║                                                            ║
+  ║  HERO-БАННЕР (строки ниже):                               ║
+  ║    hero__title — приветствие                               ║
+  ║    hero__sub   — подзаголовок                              ║
+  ║                                                            ║
+  ║  СЛАЙДЕР:                                                  ║
+  ║    Чтобы добавить картинку вместо цветной плашки —         ║
+  ║    положи файл в папку app/static/img/                     ║
+  ║    и замени блок <div class="slider__slide-inner">...      ║
+  ║    на: <img src="{{ url_for('static',                       ║
+  ║         filename='img/ИМЯ_ФАЙЛА.jpg') }}" alt="...">      ║
+  ║                                                            ║
+  ║  КАРТОЧКИ КУРСОВ:                                          ║
+  ║    Иконка — course-card__icon (эмодзи или текст)           ║
+  ║    Название — course-card__title                           ║
+  ║    Описание — course-card__desc                            ║
+  ╚════════════════════════════════════════════════════════════╝
+-->
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero__inner">
+    <div class="hero__title">
+      Добро пожаловать, <span class="hero__name">{{ current_user.full_name.split()[0] }}</span>
+    </div>
+    <div class="hero__sub">Управляйте своими заявками на обучение</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Слайдер -->
+  <div class="slider mt-2" id="slider">
+    <div class="slider__track" id="sliderTrack">
+
+      <!-- Слайд 1 -->
+      <div class="slider__slide">
+        <!--
+          КАРТИНКА: замени содержимое на строку ниже, указав имя файла:
+          <img src="{{ url_for('static', filename='img/slide1.jpg') }}" alt="Курс 1">
+        -->
+        <div class="slider__slide-inner">
+          <h3>💻 Алгоритмизация и программирование</h3>
+          <p>Основы кода — от нуля до первых программ</p>
+        </div>
+      </div>
+
+      <!-- Слайд 2 -->
+      <div class="slider__slide">
+        <!--
+          КАРТИНКА: <img src="{{ url_for('static', filename='img/slide2.jpg') }}" alt="Курс 2">
+        -->
+        <div class="slider__slide-inner">
+          <h3>🌐 Основы веб-дизайна</h3>
+          <p>HTML, CSS, UI/UX — создай свой первый сайт</p>
+        </div>
+      </div>
+
+      <!-- Слайд 3 -->
+      <div class="slider__slide">
+        <!--
+          КАРТИНКА: <img src="{{ url_for('static', filename='img/slide3.jpg') }}" alt="Курс 3">
+        -->
+        <div class="slider__slide-inner">
+          <h3>🗄️ Проектирование баз данных</h3>
+          <p>SQL, ER-диаграммы и структура данных</p>
+        </div>
+      </div>
+
+      <!-- Слайд 4 -->
+      <div class="slider__slide">
+        <!--
+          КАРТИНКА: <img src="{{ url_for('static', filename='img/slide4.jpg') }}" alt="Слайд 4">
+        -->
+        <div class="slider__slide-inner">
+          <h3>🎓 Название</h3>
+          <p>Развивайся вместе с нами</p>
+        </div>
+      </div>
+
+    </div>
+    <button class="slider__btn slider__btn--prev" onclick="sliderMove(-1)" aria-label="Назад">&#8249;</button>
+    <button class="slider__btn slider__btn--next" onclick="sliderMove(1)"  aria-label="Вперёд">&#8250;</button>
+    <div class="slider__dots" id="sliderDots"></div>
+  </div>
+
+  <!-- Карточки курсов -->
+  <p class="section-title mt-3">Доступные курсы</p>
+  <div class="course-grid">
+    <div class="course-card">
+      <div class="course-card__icon">💻</div>
+      <div class="course-card__title">Основы алгоритмизации и программирования</div>
+      <div class="course-card__desc">Логика, алгоритмы, первые программы</div>
+    </div>
+    <div class="course-card">
+      <div class="course-card__icon">🌐</div>
+      <div class="course-card__title">Основы веб-дизайна</div>
+      <div class="course-card__desc">Вёрстка, стили, пользовательский интерфейс</div>
+    </div>
+    <div class="course-card">
+      <div class="course-card__icon">🗄️</div>
+      <div class="course-card__title">Основы проектирования баз данных</div>
+      <div class="course-card__desc">Реляционные БД, SQL, ER-диаграммы</div>
+    </div>
+  </div>
+
+  <!-- Заявки -->
+  <div class="flex-between mb-1">
+    <p class="section-title" style="margin-bottom:0">Мои заявки</p>
+    <a href="{{ url_for('main.apply') }}" class="btn btn--primary btn--sm">+ Новая заявка</a>
+  </div>
+
+  {% if apps %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Курс</th>
+          <th>Дата начала</th>
+          <th>Оплата</th>
+          <th>Статус</th>
+          <th>Отзыв</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in apps %}
+        <tr>
+          <td class="text-muted">{{ app.id }}</td>
+          <td style="font-weight:600">{{ app.course }}</td>
+          <td>{{ app.start_date }}</td>
+          <td>{{ app.payment }}</td>
+          <td>
+            {% if app.status == ApplicationStatus.NEW %}
+              <span class="badge badge--new">{{ app.status }}</span>
+            {% elif app.status == ApplicationStatus.IN_PROGRESS %}
+              <span class="badge badge--progress">{{ app.status }}</span>
+            {% else %}
+              <span class="badge badge--done">{{ app.status }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if app.status == ApplicationStatus.DONE %}
+              {% if app.review %}
+                <span class="text-sm" style="color:var(--c-success)">✓ Оставлен</span>
+              {% else %}
+                <details>
+                  <summary class="btn btn--ghost btn--sm" style="list-style:none;cursor:pointer">Написать отзыв</summary>
+                  <form method="post" action="{{ url_for('main.leave_review', app_id=app.id) }}" style="margin-top:.5rem">
+                    <textarea name="review_text" rows="3"
+                      style="width:100%;resize:vertical;padding:.5rem;background:var(--c-surface2);border:1px solid var(--c-border);border-radius:6px;color:var(--c-text);font-family:inherit;font-size:.85rem"
+                      placeholder="Ваш отзыв о курсе…" required></textarea>
+                    <button type="submit" class="btn btn--primary btn--sm mt-1">Отправить</button>
+                  </form>
+                </details>
+              {% endif %}
+            {% else %}
+              <span class="text-muted text-sm">После завершения</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card mt-1">
+    <div class="empty-state">
+      <div class="empty-state__icon">📋</div>
+      <div class="empty-state__title">Заявок пока нет</div>
+      <div class="empty-state__sub">Выберите курс и подайте первую заявку</div>
+      <a href="{{ url_for('main.apply') }}" class="btn btn--primary">Подать заявку</a>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>initSlider('sliderTrack', 'sliderDots', 3000);</script>
+{% endblock %}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="820" height="420" fill="#f0f4ff" rx="12"/>
+  <text x="410" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1a2e">ER-диаграмма базы данных</text>
+  <!-- users -->
+  <rect x="30" y="55" width="220" height="225" rx="10" fill="#fff" stroke="#3b5bdb" stroke-width="2"/>
+  <rect x="30" y="55" width="220" height="36" rx="10" fill="#3b5bdb"/>
+  <rect x="30" y="79" width="220" height="12" fill="#3b5bdb"/>
+  <text x="140" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">users</text>
+  <text x="45" y="114" font-size="11" fill="#1a1a2e" font-weight="700">id</text><text x="245" y="114" font-size="10" fill="#6c757d" text-anchor="end">INTEGER PK</text>
+  <line x1="30" y1="120" x2="250" y2="120" stroke="#dee2f0"/>
+  <text x="45" y="137" font-size="11" fill="#1a1a2e">login</text><text x="245" y="137" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(64) UNIQUE</text>
+  <line x1="30" y1="143" x2="250" y2="143" stroke="#dee2f0"/>
+  <text x="45" y="160" font-size="11" fill="#1a1a2e">password_hash</text><text x="245" y="160" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(256)</text>
+  <line x1="30" y1="166" x2="250" y2="166" stroke="#dee2f0"/>
+  <text x="45" y="183" font-size="11" fill="#1a1a2e">full_name</text><text x="245" y="183" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(150)</text>
+  <line x1="30" y1="189" x2="250" y2="189" stroke="#dee2f0"/>
+  <text x="45" y="206" font-size="11" fill="#1a1a2e">phone</text><text x="245" y="206" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(20)</text>
+  <line x1="30" y1="212" x2="250" y2="212" stroke="#dee2f0"/>
+  <text x="45" y="229" font-size="11" fill="#1a1a2e">email</text><text x="245" y="229" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(120)</text>
+  <line x1="30" y1="235" x2="250" y2="235" stroke="#dee2f0"/>
+  <text x="45" y="252" font-size="11" fill="#1a1a2e">is_admin</text><text x="245" y="252" font-size="10" fill="#6c757d" text-anchor="end">BOOLEAN</text>
+  <text x="260" y="167" font-size="13" fill="#3b5bdb" font-weight="800">1</text>
+  <!-- applications -->
+  <rect x="300" y="55" width="235" height="248" rx="10" fill="#fff" stroke="#f76707" stroke-width="2"/>
+  <rect x="300" y="55" width="235" height="36" rx="10" fill="#f76707"/>
+  <rect x="300" y="79" width="235" height="12" fill="#f76707"/>
+  <text x="417" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">applications</text>
+  <text x="315" y="114" font-size="11" fill="#1a1a2e" font-weight="700">id</text><text x="530" y="114" font-size="10" fill="#6c757d" text-anchor="end">INTEGER PK</text>
+  <line x1="300" y1="120" x2="535" y2="120" stroke="#dee2f0"/>
+  <text x="315" y="137" font-size="11" fill="#1a1a2e">user_id</text><text x="530" y="137" font-size="10" fill="#6c757d" text-anchor="end">INTEGER FK users.id</text>
+  <line x1="300" y1="143" x2="535" y2="143" stroke="#dee2f0"/>
+  <text x="315" y="160" font-size="11" fill="#1a1a2e">course</text><text x="530" y="160" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(200)</text>
+  <line x1="300" y1="166" x2="535" y2="166" stroke="#dee2f0"/>
+  <text x="315" y="183" font-size="11" fill="#1a1a2e">start_date</text><text x="530" y="183" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(20)</text>
+  <line x1="300" y1="189" x2="535" y2="189" stroke="#dee2f0"/>
+  <text x="315" y="206" font-size="11" fill="#1a1a2e">payment</text><text x="530" y="206" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(50)</text>
+  <line x1="300" y1="212" x2="535" y2="212" stroke="#dee2f0"/>
+  <text x="315" y="229" font-size="11" fill="#1a1a2e">status</text><text x="530" y="229" font-size="10" fill="#6c757d" text-anchor="end">VARCHAR(50)</text>
+  <line x1="300" y1="235" x2="535" y2="235" stroke="#dee2f0"/>
+  <text x="315" y="252" font-size="11" fill="#1a1a2e">created_at</text><text x="530" y="252" font-size="10" fill="#6c757d" text-anchor="end">TIMESTAMP</text>
+  <text x="543" y="137" font-size="13" fill="#f76707" font-weight="800">N</text>
+  <!-- reviews -->
+  <rect x="570" y="55" width="220" height="200" rx="10" fill="#fff" stroke="#2f9e44" stroke-width="2"/>
+  <rect x="570" y="55" width="220" height="36" rx="10" fill="#2f9e44"/>
+  <rect x="570" y="79" width="220" height="12" fill="#2f9e44"/>
+  <text x="680" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">reviews</text>
+  <text x="585" y="114" font-size="11" fill="#1a1a2e" font-weight="700">id</text><text x="785" y="114" font-size="10" fill="#6c757d" text-anchor="end">INTEGER PK</text>
+  <line x1="570" y1="120" x2="790" y2="120" stroke="#dee2f0"/>
+  <text x="585" y="137" font-size="11" fill="#1a1a2e">application_id</text><text x="785" y="137" font-size="10" fill="#6c757d" text-anchor="end">INTEGER FK</text>
+  <line x1="570" y1="143" x2="790" y2="143" stroke="#dee2f0"/>
+  <text x="585" y="160" font-size="11" fill="#1a1a2e">text</text><text x="785" y="160" font-size="10" fill="#6c757d" text-anchor="end">TEXT</text>
+  <line x1="570" y1="166" x2="790" y2="166" stroke="#dee2f0"/>
+  <text x="585" y="183" font-size="11" fill="#1a1a2e">created_at</text><text x="785" y="183" font-size="10" fill="#6c757d" text-anchor="end">TIMESTAMP</text>
+  <text x="556" y="137" font-size="13" fill="#2f9e44" font-weight="800">1</text>
+  <!-- Arrows -->
+  <defs>
+    <marker id="ab" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#3b5bdb"/></marker>
+    <marker id="ag" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2f9e44"/></marker>
+  </defs>
+  <line x1="250" y1="167" x2="298" y2="137" stroke="#3b5bdb" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#ab)"/>
+  <line x1="535" y1="137" x2="568" y2="137" stroke="#2f9e44" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#ag)"/>
+  <!-- Legend -->
+  <rect x="30" y="310" width="760" height="90" rx="10" fill="#fff" stroke="#dee2f0" stroke-width="1.5"/>
+  <text x="50" y="332" font-size="12" font-weight="800" fill="#1a1a2e">Связи:</text>
+  <line x1="50" y1="352" x2="100" y2="352" stroke="#3b5bdb" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="108" y="356" font-size="11" fill="#1a1a2e">users (1) к applications (N): один пользователь — много заявок</text>
+  <line x1="50" y1="375" x2="100" y2="375" stroke="#2f9e44" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="108" y="379" font-size="11" fill="#1a1a2e">applications (1) к reviews (0..1): одна заявка — один отзыв (необязательно)</text>
+  <text x="50" y="395" font-size="11" fill="#6c757d">PK = первичный ключ | FK = внешний ключ</text>
+</svg>

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-card" style="max-width:520px">
+
+    <div class="auth-logo">
+      <div class="auth-logo__icon">📝</div>
+      <div class="auth-logo__title">Создать аккаунт</div>
+      <div class="auth-logo__sub">Все поля обязательны для заполнения</div>
+    </div>
+
+    <div class="card">
+      <form method="post" novalidate>
+
+        <div class="form-group {% if errors.login %}form-group--error{% endif %}">
+          <label for="login">Логин</label>
+          <input id="login" name="login" type="text"
+                 value="{{ form.get('login', '') }}"
+                 placeholder="Например: ivanov2025" required autofocus>
+          <span class="form-hint">Только латиница и цифры, не менее 6 символов</span>
+          {% if errors.login %}<span class="form-error">⚠ {{ errors.login }}</span>{% endif %}
+        </div>
+
+        <div class="form-group {% if errors.password %}form-group--error{% endif %}">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password"
+                 placeholder="Не менее 8 символов" required>
+          {% if errors.password %}<span class="form-error">⚠ {{ errors.password }}</span>{% endif %}
+        </div>
+
+        <div class="form-group {% if errors.full_name %}form-group--error{% endif %}">
+          <label for="full_name">ФИО</label>
+          <input id="full_name" name="full_name" type="text"
+                 value="{{ form.get('full_name', '') }}"
+                 placeholder="Иванов Иван Иванович" required>
+          <span class="form-hint">Только кириллица и пробелы</span>
+          {% if errors.full_name %}<span class="form-error">⚠ {{ errors.full_name }}</span>{% endif %}
+        </div>
+
+        <div class="form-group {% if errors.phone %}form-group--error{% endif %}">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel"
+                 value="{{ form.get('phone', '') }}"
+                 placeholder="8(900)123-45-67" required>
+          <span class="form-hint">Формат: 8(XXX)XXX-XX-XX — вводи цифры, маска появится автоматически</span>
+          {% if errors.phone %}<span class="form-error">⚠ {{ errors.phone }}</span>{% endif %}
+        </div>
+
+        <div class="form-group {% if errors.email %}form-group--error{% endif %}">
+          <label for="email">Электронная почта</label>
+          <input id="email" name="email" type="email"
+                 value="{{ form.get('email', '') }}"
+                 placeholder="example@mail.ru" required>
+          {% if errors.email %}<span class="form-error">⚠ {{ errors.email }}</span>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn--accent btn--full mt-2">Создать пользователя →</button>
+      </form>
+
+      <hr class="divider">
+      <p class="text-center text-muted text-sm">
+        Уже есть аккаунт?
+        <a href="{{ url_for('auth.login') }}" style="font-weight:700">Войти</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

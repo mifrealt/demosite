@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Новая заявка{% endblock %}
+
+{% block content %}
+<div class="auth-layout" style="align-items:flex-start;padding-top:2rem">
+  <div class="auth-card" style="max-width:540px">
+
+    <div class="auth-logo">
+      <div class="auth-logo__icon">📬</div>
+      <div class="auth-logo__title">Подать заявку</div>
+      <div class="auth-logo__sub">Заявка поступит администратору на рассмотрение</div>
+    </div>
+
+    <div class="card">
+      <form method="post" novalidate>
+
+        <div class="form-group {% if errors.course %}form-group--error{% endif %}">
+          <label for="course">Курс</label>
+          <select id="course" name="course" required>
+            <option value="" disabled {% if not form.get('course') %}selected{% endif %}>— Выберите курс —</option>
+            {% for c in courses %}
+              <option value="{{ c }}" {% if form.get('course') == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.course %}<span class="form-error">⚠ {{ errors.course }}</span>{% endif %}
+        </div>
+
+        <div class="form-group {% if errors.start_date %}form-group--error{% endif %}">
+          <label for="start_date">Желаемая дата начала</label>
+          <input id="start_date" name="start_date" type="text"
+                 value="{{ form.get('start_date', '') }}"
+                 placeholder="ДД.ММ.ГГГГ" maxlength="10" required>
+          <span class="form-hint">📅 Вводи цифры — точки появятся автоматически</span>
+          {% if errors.start_date %}<span class="form-error">⚠ {{ errors.start_date }}</span>{% endif %}
+        </div>
+
+        <div class="form-group {% if errors.payment %}form-group--error{% endif %}">
+          <label>Способ оплаты</label>
+          {% for pm in payment_methods %}
+          <label style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;font-weight:500;color:var(--c-text);cursor:pointer">
+            <input type="radio" name="payment" value="{{ pm }}"
+                   {% if form.get('payment') == pm %}checked{% endif %}
+                   style="width:16px;height:16px;accent-color:var(--c-primary)" required>
+            {{ pm }}
+          </label>
+          {% endfor %}
+          {% if errors.payment %}<span class="form-error">⚠ {{ errors.payment }}</span>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn--accent btn--full mt-2">Отправить заявку →</button>
+      </form>
+
+      <hr class="divider">
+      <p class="text-center text-muted text-sm">
+        <a href="{{ url_for('main.applications') }}">← Назад к моим заявкам</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

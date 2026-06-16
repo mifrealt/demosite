@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Панель администратора{% endblock %}
+
+{% block content %}
+<div class="container container--wide">
+
+  <!-- Шапка с счётчиком -->
+  <div class="flex-between mt-2 mb-2">
+    <div>
+      <h1 class="page-title" style="margin-bottom:.2rem">Панель администратора</h1>
+      <span class="text-muted text-sm">Управление заявками на обучение</span>
+    </div>
+    <div style="background:var(--c-primary);color:#fff;padding:.5rem 1.25rem;border-radius:var(--radius);font-weight:700;font-size:.9rem">
+      Всего заявок: {{ pagination.total }}
+    </div>
+  </div>
+
+  <!-- Фильтры по статусу -->
+  <div class="filters">
+    <span class="filters-label">Фильтр:</span>
+    <a href="{{ url_for('admin.panel') }}"
+       class="btn btn--sm {% if not current_status %}btn--primary{% else %}btn--ghost{% endif %}">
+      Все
+    </a>
+    {% for s in ApplicationStatus.ALL %}
+    <a href="{{ url_for('admin.panel', status=s, page=1) }}"
+       class="btn btn--sm {% if current_status == s %}btn--primary{% else %}btn--ghost{% endif %}">
+      {{ s }}
+    </a>
+    {% endfor %}
+  </div>
+
+  {% if apps %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Пользователь</th>
+          <th>Телефон</th>
+          <th>Курс</th>
+          <th>Дата начала</th>
+          <th>Оплата</th>
+          <th>Статус</th>
+          <th>Изменить статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in apps %}
+        <tr>
+          <td style="color:var(--c-muted);font-weight:600">{{ app.id }}</td>
+          <td>
+            <div style="font-weight:700">{{ app.user.full_name }}</div>
+            <div class="text-muted text-sm">{{ app.user.login }} · {{ app.user.email }}</div>
+          </td>
+          <td class="text-sm">{{ app.user.phone }}</td>
+          <td style="font-weight:600;max-width:200px">{{ app.course }}</td>
+          <td>{{ app.start_date }}</td>
+          <td class="text-sm">{{ app.payment }}</td>
+          <td>
+            {% if app.status == ApplicationStatus.NEW %}
+              <span class="badge badge--new">{{ app.status }}</span>
+            {% elif app.status == ApplicationStatus.IN_PROGRESS %}
+              <span class="badge badge--progress">{{ app.status }}</span>
+            {% else %}
+              <span class="badge badge--done">{{ app.status }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('admin.update_status', app_id=app.id) }}"
+                  style="display:flex;gap:.35rem;align-items:center">
+              <select name="status"
+                style="padding:.35rem .6rem;font-size:.8rem;border-radius:6px;border:1.5px solid var(--c-border);font-family:inherit;cursor:pointer">
+                {% for s in ApplicationStatus.ALL %}
+                  <option value="{{ s }}" {% if app.status == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn--primary btn--sm" title="Сохранить">✓</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Пагинация -->
+  {% if pagination.pages > 1 %}
+  <div class="pagination">
+    {% if pagination.has_prev %}
+      <a href="{{ url_for('admin.panel', page=pagination.prev_num, status=current_status) }}">‹ Назад</a>
+    {% endif %}
+    {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+      {% if p %}
+        <a href="{{ url_for('admin.panel', page=p, status=current_status) }}"
+           class="{% if p == pagination.page %}active{% endif %}">{{ p }}</a>
+      {% else %}
+        <span>…</span>
+      {% endif %}
+    {% endfor %}
+    {% if pagination.has_next %}
+      <a href="{{ url_for('admin.panel', page=pagination.next_num, status=current_status) }}">Вперёд ›</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="card mt-2">
+    <div class="empty-state">
+      <div class="empty-state__icon">📭</div>
+      <div class="empty-state__title">Заявок нет</div>
+      <div class="empty-state__sub">
+        {% if current_status %}
+          Нет заявок со статусом «{{ current_status }}».
+          <a href="{{ url_for('admin.panel') }}">Показать все</a>
+        {% else %}
+          Пока ни один пользователь не подал заявку
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <div class="auth-logo__icon">🎓</div>
+      <div class="auth-logo__title">Название</div> <!-- Замени на название -->
+      <div class="auth-logo__sub">Портал онлайн-курсов дополнительного образования</div>
+    </div>
+
+    <div class="card card--accent">
+      <h1 class="page-title text-center" style="font-size:1.25rem">Войти в систему</h1>
+
+      <form method="post" novalidate>
+        <div class="form-group">
+          <label for="login">Логин</label>
+          <input id="login" name="login" type="text" placeholder="Введите логин" required autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full mt-2">Войти →</button>
+      </form>
+
+      <hr class="divider">
+
+      <p class="text-center text-muted" style="font-size:.875rem">
+        Ещё не зарегистрированы?
+        <a href="{{ url_for('auth.register') }}" style="font-weight:700">Регистрация</a>
+      </p>
+    </div>
+
+    <!-- Подсказка для проверяющего -->
+    <p class="text-center text-muted mt-2" style="font-size:.75rem">
+      Администратор: логин <strong>admin</strong> / пароль <strong>admin</strong>
+    </p>
+  </div>
+</div>
+{% endblock %}
